@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Vis & Society Assignment 2</title>
+    <link
+      rel="stylesheet"
+      href="https://vis-society.github.io/assignments/report.css"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <small>Assignment 2</small>
+        Exploratory Data Analysis
+      </h1>
+
+      <p><strong>Unyime Usua</strong> — <em>unyime@mit.edu</em></p>
+    </header>
+    <main>
+      <section>
+        <h2>Subtheme: 5, Historical Harms, Contemporary Effects</h2>
+
+        <h3>Overall questions</h3>
+        <p>
+          Before beginning my investigation, I identified several guiding
+          questions aligned with Subtheme 5, Historical Harms, Contemporary
+          Effects. Therefore, my primary analysis focuses on the historical
+          redlining dataset, while the Boston residential sales dataset serves
+          as a contemporary supplement to examine present-day housing patterns.
+        </p>
+
+        <h3>Overall Analysis Questions</h3>
+        <ol>
+          <li>
+            <strong
+              >To what extent is redlining occurring in different areas in the
+              U.S?</strong
+            ><br />
+            The dataset metadata notes that “not all cities in the MAPC region
+            are included in the dataset as redlining did not historically occur
+            in all cities across the United States”, indicating possible uneven
+            geographic coverage. Thus I wanted to consider the question of where
+            redlining was actually implemented, and does its presence reveal
+            broader spatial patterns? Investigating the distribution of surveyed
+            cities provides historical context for understanding how
+            discriminatory lending practices were geographically structured.
+          </li>
+          <li>
+            <strong
+              >Where are historically redlined neighborhoods located in
+              Boston?</strong
+            ><br />
+            Because the course readings discuss the Boston metropolitan area and
+            the residential dataset contains detailed housing data for Boston, I
+            decided it would be useful to narrow my focus geographically. By
+            examining Boston specifically, I can better investigate how
+            historically graded neighborhoods relate to present-day housing
+            patterns within the same city.
+          </li>
+          <li>
+            <strong
+              >What spatial patterns appear among HOLC
+              grades/desireability?</strong
+            ><br />
+            I was curious about the HOLC grading system and what spatial
+            patterns these designations might reveal. After observing the data I
+            was unsure how different these categories truly were. Mapping the
+            grades may show clustering, boundaries, or gradients of perceived
+            desirability and risk, helping me understand how investment and
+            disinvestment were geographically structured.
+          </li>
+          <li>
+            <strong
+              >Do historically redlined areas have mortgage values
+              today?</strong
+            ><br />
+            Looking into this question could potentially allow me to connect the
+            historical dataset with contemporary housing data. I want to explore
+            whether areas that were historically redlined show evidence of
+            different mortgage usage or ownership patterns today. The Color of
+            Wealth in Boston report highlights persistent disparities in
+            homeownership, debt, and wealth among communities of color,
+            suggesting that unequal access to housing and credit has long-term
+            financial consequences. Investigating mortgage and ownership
+            indicators in historically redlined areas provides a way to explore
+            whether these historical harms continue to shape present-day
+            outcomes.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Datasets</h2>
+
+        <h3>Dataset 1: Mapping Inequality Redlining</h3>
+
+        <p>
+          Redlining was a discriminatory housing practice in which mortgage
+          access was systematically denied to entire neighborhoods based on
+          racially biased assessments of risk. This dataset contains spatial
+          redlining data derived primarily from the Home Owners’ Loan
+          Corporation (HOLC) City Survey Files (1935–1940), with two exceptions:
+          the San Antonio map originates from the University of Texas San
+          Antonio Special Collections and the Portland, Maine map from Bowdoin
+          College.
+        </p>
+
+        <p>
+          The City Survey Files consist of reports, maps, and supporting records
+          used to evaluate neighborhood economic viability and lending risk
+          across U.S. metropolitan areas. Each geographic area is assigned a
+          desirability category (Best, Still Desirable, Declining, Hazardous)
+          and, where applicable, a letter grade reflecting perceived lending
+          risk. The dataset also includes land-use indicators (residential,
+          commercial, industrial) and geographic identifiers that allow spatial
+          analysis of historically graded neighborhoods.
+        </p>
+
+        <p>
+          The Mapping Inequality dataset is available here:
+          <br />
+          <a href="https://dsl.richmond.edu/panorama/redlining/data">
+            https://dsl.richmond.edu/panorama/redlining/data
+          </a>
+          <br />
+          But I accessed it through 6.C35
+          <br />
+          The City Survey Files Data is Partially Available Here:
+          <br />
+          <a href="https://catalog.archives.gov/id/720357">
+            https://catalog.archives.gov/id/720357
+          </a>
+        </p>
+
+        <h3>Dataset 2: Residential sales data in the City of Boston</h3>
+
+        <p>
+          The EDA_Residential dataset contains residential property transaction
+          records and housing characteristics for properties in the City of
+          Boston from 2000-2023. It includes sale prices, assessed values,
+          structural characteristics (bedrooms, bathrooms, square footage, year
+          built, and property style etc.), and transaction details such as
+          mortgage use, cash sales, resale timing, and price changes.
+        </p>
+
+        <p>
+          The dataset also captures ownership and market activity indicators,
+          including whether buyers or sellers are banks, corporations,
+          government entities, trusts, or LLCs, as well as signals of
+          speculative activity such as property flipping and investor
+          classifications. Additional fields include geographic coordinates
+          (latitude and longitude), enabling spatial joins with external
+          geographic datasets to analyze neighborhood-level housing trends.
+        </p>
+
+        <p>
+          The Residential Data set was accessed through the 6.C35 repository.
+        </p>
+      </section>
+      <section>
+        <h2>Discoveries & Insights</h2>
+        <p>
+          In the first phase of my exploratory analysis, I focused on
+          understanding the overall shape and structure of both datasets. I
+          wanted to see whether any patterns immediately stood out, how key
+          variables were distributed, and whether data cleaning or preprocessing
+          would be necessary before deeper analysis.
+        </p>
+
+        <p>
+          As I explored the data, I paid close attention to potential quality
+          issues such as missing values, inconsistent classifications, or
+          spatial mismatches between datasets.
+          <u
+            >Whenever issues arose, I documented them and described how they
+            were addressed throughout the report.</u
+          >
+        </p>
+
+        <p>
+          Throughout this exploration process, I posed guiding questions to
+          direct my analysis. Any exploratory questions that arise are bolded
+          <strong>like this</strong> to clearly indicate that I am
+          thinking/asking questions about the data.
+        </p>
+
+        <h2>
+          Graph 1: Understanding to what extent and severity the redlining is
+          distributed
+        </h2>
+
+        <h4>
+          Graph Title: Distribution of HOLC Redlining Grades Across Greater
+          Boston Cities
+        </h4>
+        <p>I added the title here for images I forgot to label the title</p>
+        <figure>
+          <img src="images/Graph1 copy.png" alt="G1" />
+          <figcaption>
+            This stacked bar chart displays the count of HOLC-graded areas for
+            each Greater Boston city. Each bar represents one city, and the
+            colored segments indicate the number of areas in each grade category
+            (A-D). The visualization shows the total counts and grade breakdowns
+            across cities in a single view.
+          </figcaption>
+        </figure>
+
+        <h4>
+          Graph Title: Percentage Distribution of HOLC Grades Across Greater
+          Boston Cities
+        </h4>
+        <figure>
+          <img src="images/Graph2 copy.png" alt="" />
+          <figcaption>
+            This stacked bar chart shows the percentage of the total HOLC-graded
+            areas attributed to each Greater Boston city. Each bar represents
+            one city's share of the overall total, and the colored segments
+            indicate the portion belonging to grade categories A through D. The
+            chart displays both each city's contribution to the total and the
+            grade breakdown within that share.
+          </figcaption>
+        </figure>
+
+        <p>
+          I begin the second phase by investigating my overall questions,
+          branching out if necessary to explore additional patterns. My first
+          step is to look at the dataset to better understand where the
+          redlining data is coming from in order to answer my first
+          investigation question.
+        </p>
+
+        <p>
+          This chart shows the count of redlining records for each city in
+          Massachusetts, along with the distribution of grades. I would like to
+          note that each city had between 0-2 null grade values, which were
+          removed to ensure consistency in the analysis. From this
+          visualization, we can observe that cities such as Boston, Salem, Lynn,
+          and Cambridge have higher counts of redlining records. According to
+          this website (<a href="https://www.biggestuscities.com/ma/1940"
+            >https://www.biggestuscities.com/ma/1940</a
+          >), which lists the top 10 Massachusetts cities by population in 1940,
+          Boston, Lynn, and Cambridge are among the most populous. However,
+          Salem does not appear on that list. Additionally,
+        </p>
+
+        <p>
+          Somerville is within the top 10 but does not have as high a number of
+          redlining records. This suggests that the number of reports may not be
+          solely linked to population size, raising the question of
+          <strong
+            >what other factors may have influenced where surveys were
+            conducted?</strong
+          >
+        </p>
+
+        <p>
+          For the second visualization, I refined the first to present the data
+          in a way that makes trends easier to interpret. I sorted the cities by
+          grade count, used a color scale that aligns with our mental perception
+          of grading, and changed the y-axis to show the percentage of total
+          records rather than raw counts. This makes it easier to compare
+          relative grade distributions across cities. One additional observation
+          that stood out to me was that several highly populated cities from the
+          1940 census are not represented in this Massachusetts dataset. Because
+          I am not very familiar with Massachusetts geography,
+          <strong
+            >I am now wondering whether this reflects missing data for certain
+            cities or whether there is actual spatial clustering in where
+            redlining surveys were conducted.</strong
+          >
+        </p>
+
+        <h2>
+          Graph 2: Understanding the distribution of redlining reportings on a
+          Geospatial level
+        </h2>
+        <h4>
+          Graph Title: Geographic Distribution of HOLC Redlining Grades in the
+          Greater Boston Area
+        </h4>
+        <figure>
+          <img src="images/Graph3.png" alt="G3" />
+          <figcaption>
+            This map displays HOLC-graded neighborhoods across the Greater
+            Boston area. Each polygon represents a graded area_id, and colors
+            indicate grade categories A through D, while gray areas show
+            locations without a recorded grade and blue shows Null values. The
+            visualization shows the spatial placement and boundaries of graded
+            areas across the region.
+          </figcaption>
+        </figure>
+
+        <h4>Graph Title: City-Labeled Map of HOLC Grades in Greater Boston</h4>
+        <figure>
+          <img src="images/Graph4.png" alt="G4" />
+          <figcaption>
+            This map shows HOLC-graded neighborhoods across Boston and nearby
+            cities, with city names labeled for geographic reference. Each
+            colored polygon represents a graded area, and colors indicate grade
+            categories A through D, while gray areas have no recorded grade. The
+            labels identify municipalities in the region.
+          </figcaption>
+        </figure>
+
+        <p>
+          This first map shows spatially where the reports of redlining are
+          distributed. I mapped the geometry polygons and colored each area_id
+          based on its grade. It became more clear to me why some other cities
+          in Massachusetts were not represented in the dataset, because we are
+          only able to see cities in the greater Boston area.
+        </p>
+
+        <p>
+          The metadata notes that non-residential areas and cities not part of
+          the City Survey may have null values. This becomes more clear on the
+          map, as null values are mostly concentrated in a specific area toward
+          the center of greater Boston where fewer residential areas may exist.
+          <strong
+            >(This is my assumption right now, but maybe we could confirm that
+            this is actually the case in the dataset.)</strong
+          >
+        </p>
+
+        <p>
+          I then refined this visualization to develop better perspectives. In
+          the second iteration, I used scaled labels to better show which cities
+          have a greater extent of reporting, while keeping the color map
+          representing each city’s score. Please note that this is the smallest
+          font setting available in Tableau, so the size of larger city labels
+          could not be further adjusted. A more ideal version of this map would
+          use smaller fonts for improved readability.
+        </p>
+
+        <p>
+          We have now looked at both bar chart and spatial representations that
+          explore the extent and severity of redlining using grades as a metric.
+          These four graphs help answer the first three initial questions.
+          However,
+          <strong
+            >what other patterns exist within the dataset features, such as
+            residential, industrial, and commercial classifications, and how
+            might these relate to redlining grades?</strong
+          >
+          I want to branch off and explore this before looking into the second
+          dataset.
+        </p>
+
+        <h2>Graph 3: Patterns in Residential, Commercial, or Industrial?</h2>
+        <figure>
+          <img src="images/Graph5.png" alt="G5" />
+          <figcaption>
+            This figure shows the counts of any existence of commercial,
+            industrial, and residential locations for each city. The three
+            panels separate the land-use categories, with cities listed along
+            the horizontal axis and counts shown on the vertical axis. This
+            visualization was incorrect and needed to be iterated on.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/Graph6.png" alt="G6" />
+          <figcaption>
+            This map displays the locations of residential, commercial, and
+            industrial sites across the Greater Boston area. Each dot represents
+            one recorded location, with color indicating the land-use category.
+            The points are plotted over city boundaries.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/Graph7.png" alt="G7" />
+          <figcaption>
+            This figure presents residential, commercial, and industrial totals
+            for each city in separate line panels. The horizontal axis lists
+            cities, and the vertical axis in each panel shows the total count
+            for that land-use category. Each line represents the totals recorded
+            for one category across the cities.
+          </figcaption>
+        </figure>
+
+        <p>
+          The goal was to first investigate how the different building types
+          (industrial, commercial, and residential) were distributed across each
+          city. However, I quickly noted that each of the distributions looked
+          identical. This suggested either that there were equal numbers of
+          residential, commercial, and industrial buildings in each city, or
+          that every building was somehow being labeled as all three. After
+          looking directly at the dataset, it didn’t seem like there was overlap
+          between the labels. I wondered if
+          <strong
+            >maybe converting this into a spatial visualization might make it
+            easier to see how these building types were actually
+            distributed</strong
+          >, so I did this in the next iteration of the graph.
+        </p>
+
+        <p>
+          In the spatial version, I altered the visualization to investigate
+          where residential, commercial, and industrial areas were located
+          around greater Boston. While doing this, I realized there was an issue
+          with how Tableau was counting the residential, commercial, and
+          industrial values. The strange outcome in the first visualization
+          happened because these fields are stored as boolean values rather than
+          numeric counts. Tableau was summing them, which produced misleading
+          results. To fix this, I cleaned the boolean values and counted them
+          individually using a calculated field. The resulting dot plot, shown
+          with city boundaries in the background, allows viewers to see how the
+          locations are distributed within each city. I would like to note that
+          the cities are not differentiated by distinct colors because the goal
+          of this visualization is to observe distribution patterns rather than
+          identify specific cities.
+        </p>
+
+        <p>
+          It becomes clear that industrial locations appear more concentrated
+          toward central Boston. After realizing the aggregation issue, I
+          returned to the original chart and rebuilt it using the cleaned data.
+          The third visualization reflects this corrected version and it looks
+          much better now!
+        </p>
+
+        <p>The formula for cleaning the boolean values looked like this:</p>
+
+        <pre>
+IF [Industrial Total] + [Residential Total] + [Commercial Total] = 3 THEN "All"
+
+ELSEIF [Industrial Total] + [Residential Total] = 2 THEN "Industrial and Residential"
+
+ELSEIF [Industrial Total] + [Commercial Total] = 2 THEN "Industrial and Commercial"
+
+ELSEIF [Residential Total] + [Commercial Total] = 2 THEN "Residential and Commercial"
+
+ELSEIF [Industrial Total] = 1 THEN "Industrial"
+
+ELSEIF [Residential Total] = 1 THEN "Residential"
+
+ELSEIF [Commercial Total] = 1 THEN "Commercial"
+
+ELSE "None"
+</pre
+        >
+
+        <p>END</p>
+
+        <p>
+          At this point, I have explored several aspects of this dataset apart
+          from the category feature. According to the metadata, this feature
+          represents the assigned category from a redlining map (e.g., Best,
+          Still Desirable, Declining, or Hazardous).
+          <strong
+            >I am curious about how these assignments correlate with the grade?
+            Are these two features closely related, or do they capture different
+            dimensions of neighborhood evaluation?</strong
+          >
+        </p>
+
+        <h2>Graph 4: Category Feature</h2>
+        <figure>
+          <img src="images/Graph8.png" alt="G8" />
+          <figcaption>
+            These pie charts summarize the distribution of HOLC neighborhood
+            classifications in the dataset. The left chart shows the assigned
+            category labels, while the right chart shows the corresponding
+            redlining grades (A-D). Each slice represents the number of graded
+            areas in that category
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/Graph9.png" alt="G9" />
+          <figcaption>
+            This bar chart shows the number of areas associated with each
+            desirability category, grouped by HOLC grade. The horizontal axis
+            lists the category labels, while the vertical axis shows the count
+            of areas, and each row corresponds to a different grade. The chart
+            displays how areas classified under each grade are distributed
+            across the desirability categories deliberitely unfiltered to
+            investigate incorrect data.
+          </figcaption>
+        </figure>
+
+        <p>
+          To make this visualization, I again needed to filter out the null
+          values in the Grade field. Additionally, within the Category feature,
+          I noticed that some values were not Best, Still Desirable, Definitely
+          Declining, or Hazardous. Instead, there were entries such as
+          “Industrial” and “Commercial” that described land use rather than a
+          redlining category. I filtered out these entries so that the
+          visualization reflected only the intended category values.
+        </p>
+
+        <p>
+          After doing this, the result was two identical pie charts, which
+          suggested to me that these two features might be analogous in some
+          way. It also made me wonder whether removing the null Grade values and
+          removing the invalid Category values actually removed the same
+          entries.
+        </p>
+
+        <p>
+          <strong
+            >I wanted to investigate further about whether there is actually a
+            one-to-one mapping between these two features?</strong
+          >
+          To explore this, I created another visualization. The second graph
+          confirms that there is a direct mapping between the grade and the
+          desirability category, and that the null values in the Grade field
+          correspond to the invalid values in the Category field.
+        </p>
+
+        <h2>
+          Graph 5: Is there a pattern between formerly redlined areas and
+          current residential values today?
+        </h2>
+
+        <figure>
+          <img src="images/Graph10.png" alt="G10" />
+          <figcaption>
+            This chart shows the average mortgage amount for selected ZIP codes,
+            organized by HOLC redlining grade. Each panel represents one grade
+            category (B, C, or D), and each bar corresponds to a ZIP code's
+            average mortgage value. The vertical axis indicates the average
+            mortgage amount, while the horizontal axis lists the ZIP codes
+            included in each grade group.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="images/Graph11.png" alt="G11" />
+          <figcaption>
+            This chart shows average mortgage amounts for selected ZIP codes,
+            grouped by HOLC redlining grade and housing type. Each column
+            represents a grade category (B, C, or D), with separate bars for
+            apartment and residential family properties. The horizontal axis
+            shows average mortgage values, while the vertical axis lists the ZIP
+            codes included in the comparison.
+          </figcaption>
+        </figure>
+
+        <p>
+          This first visualization displays the average amount paid with a
+          mortgage in each Boston zip code. I used a defined relationship in
+          Tableau to connect the two datasets so that only regions where both
+          datasets contained data were represented. I performed standard
+          cleaning steps such as filtering out null Grade values. I also
+          filtered by property type to include only residential properties
+          (e.g., single-family homes and apartments), since redlining
+          historically focused on areas where people lived.
+        </p>
+
+        <p>
+          I believe this visualization reveals an interesting trend. First,
+          there was only one zip code in the intersected dataset with an A
+          grade, because the residential dataset primarily includes zip codes
+          toward central Boston. After filtering, no A-graded zip codes
+          remained. Additionally, I am not noticing a clear pattern among B, C,
+          and D areas. If anything, it appears that higher-graded areas are
+          associated with higher mortgage payments, which somewhat contradicts
+          what I read in the article about lower-income households facing a
+          heavier mortgage burden.
+        </p>
+
+        <p>
+          <strong
+            >This made me think and ask wonder ehy this be happening? Perhaps
+            one possibility is that mortgage differences reflect ownership
+            patterns rather than financial burden alone.</strong
+          >
+          For example, residents in higher-graded areas may be more likely to
+          own homes, which could result in larger mortgage payments on average.
+        </p>
+
+        <p>
+          This is what I explored in the second visualization. Here, a clearer
+          difference appears when separating apartments from residential family
+          homes. For this visualization, I grouped all single-family residential
+          categories into one category and rotated the bars to improve
+          readability of the x-axis (“Avg Mortgage”).
+        </p>
+      </section>
+
+      <section>
+        <h2>Summary</h2>
+
+        <p>
+          Through my data exploration, I learned a lot regarding redlining in
+          Massachusetts. Like that it's not evenly distributed but concentrated
+          in the greater Boston area, and its coverage was influenced by factors
+          beyond what I originally thought. Spatial analysis revealed how HOLC
+          grades were distributed and when I performed data cleaning and feature
+          comparisons it showed that grade and category designations functioned
+          as parallel indicators of neighborhood evaluation. Exploring land-use
+          patterns also highlighted how data structure and aggregation choices
+          can shape interpretations if not carefully examined. When connecting
+          historical redlining to present-day housing patterns, I did not
+          observe a simple relationship between lower grades and higher mortgage
+          payments, suggesting that ownership patterns, housing types, and
+          market dynamics may influence historical harms. This investigation
+          reinforced that historical housing discrimination continues to shape
+          urban landscapes, but its present day effects must be interpreted
+          through multiple social, economic, and spatial factors.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
